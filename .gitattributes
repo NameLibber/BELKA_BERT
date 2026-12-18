@@ -1,0 +1,32 @@
+# Strip notebook outputs on commit.
+#
+# PIPE01_precompute_tokens.ipynb is 200 MiB (210 MB) purely because its
+# outputs were committed. This filter prevents a recurrence. It requires
+# nbstripout to be registered once per clone:
+#
+#     pip install nbstripout
+#     nbstripout --install --attributes .gitattributes
+#
+# Without that registration the filter is a no-op, so running the install
+# command is part of REPRODUCE.md's setup step.
+*.ipynb filter=nbstripout diff=ipynb
+
+# Treat these as binary so git never tries to diff or merge them.
+*.parquet binary
+*.npy binary
+*.pt binary
+*.safetensors binary
+
+# Normalise line endings for text we do diff.
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.tex text eol=lf
+
+# Appended by `nbstripout --install`. The *.ipynb rule it adds duplicates the
+# one above; the filter attribute from line 12 still applies, since attributes
+# are resolved independently and this line sets only `diff`. Kept as a record
+# that the filter is registered in this clone, which is the part that was
+# missing: without it the rule above is a silent no-op and the 210 MB notebook
+# goes into history whole.
+*.zpln filter=nbstripout

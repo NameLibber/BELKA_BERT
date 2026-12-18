@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Data. train.csv alone is 51 GB; none of this belongs in git.
+# Verified 2026-11-05: no data file is currently tracked, so these rules are
+# preventive, not a history rewrite.
+# ---------------------------------------------------------------------------
+*.parquet
+train.csv
+test.csv
+sample_submission.csv
+
+# Model weights, checkpoints, precomputed features
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.memmap
+
+# Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Run artifacts: checkpoints and logs are reproducible from configs and
+# manifests, so only the manifests and result CSVs are worth versioning.
+revision2/runs/**/*.pt
+revision2/runs/**/*.npy
+revision2/runs/**/*.log
+revision2/submissions/*.csv
+
+# Keep manifests and results -- they are the evidence.
+!revision2/runs/**/manifest.json
+!revision2/results/**
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Vendored LaTeX toolchain. tectonic.exe is 51 MB, tectonic.zip is the archive
+# it was extracted from, and cache/ is a package bundle downloaded on first
+# run. All three are reproducible: Tectonic 0.17.0, recorded in
+# revision2/paper/README.md and revision2/STATUS.md. A binary toolchain in git
+# costs every future clone the download it was meant to save.
+tools/tectonic/
